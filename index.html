@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lab simulasi interaktif Fisika dan Matematika SMA: gerak parabola, gelombang berjalan, transformasi matriks, serta turunan dan integral.">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Cpath d='M5 24Q16 2 27 24' fill='none' stroke='%23f59e0b' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Interactive Math & Physics Lab</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&family=Bricolage+Grotesque:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0c;--ln:#26262d;--tx:#d8d8de;--mu:#7d7d89;--am:#f59e0b;--em:#10b981}
+*{box-sizing:border-box}
 html,body{height:100%}
-body{background:var(--bg);color:var(--tx);font-family:'Figtree',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Figtree',system-ui,sans-serif}
 :root{--nf:'Spline Sans Mono',ui-monospace,monospace}
 .mono,output,b,input.num{font-family:var(--nf);font-variant-numeric:tabular-nums}
 #fonts{display:flex;flex-wrap:wrap;gap:6px}
@@ -44,6 +49,7 @@ input[type=range]::-moz-range-track{height:1px;background:#52525e}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:18px;background:var(--am);margin-top:-9px;border-radius:0;border:0}
 input[type=range]::-moz-range-thumb{width:10px;height:18px;background:var(--am);border:0;border-radius:0}
 .btn{border:1px solid var(--ln);padding:6px 10px;font-size:13px;color:var(--tx)}
+.btn:disabled{opacity:.5;pointer-events:none}
 .btn:hover{border-color:var(--am);color:var(--am)}
 .btn.p{background:var(--am);color:#0a0a0c;border-color:var(--am);font-weight:700}
 .btn.p:hover{color:#0a0a0c;filter:brightness(1.1)}
@@ -104,21 +110,21 @@ main{height:auto}.lab{grid-template-columns:1fr}
 <section class="mod" id="m1">
   <header><h1>Gerak Parabola</h1><p>Seret ujung panah di kanvas untuk membidik. Benda dilempar dengan sudut elevasi θ. Komponen mendatar konstan, komponen tegak dipengaruhi percepatan gravitasi g yang bisa Anda pilih.</p></header>
   <div class="stats"><div><span>H maks (puncak)</span><b id="v-pH">0</b><i>m</i></div><div><span>X maks (jangkauan)</span><b id="v-pR">0</b><i>m</i></div><div><span>T total (waktu terbang)</span><b id="v-pT">0</b><i>s</i></div><div><span>E mekanik (m = 1 kg)</span><b id="v-pE">0</b><i>J</i></div></div>
-  <div class="lab"><div class="cvw"><canvas id="c1"></canvas></div>
+  <div class="lab"><div class="cvw"><canvas id="c1" aria-label="Kanvas simulasi gerak parabola. Seret untuk mengubah sudut dan kecepatan awal."></canvas></div>
   <div class="side"><div class="panel"><h3>Kontrol</h3><div id="k1"></div><button class="btn p w-full" id="replay">Jalankan simulasi</button></div>
   <div class="panel"><h3>Log instrumen</h3><dl id="l1"></dl></div></div></div>
 </section>
 
 <section class="mod" id="m2">
   <header><h1>Gelombang Berjalan</h1><p>Klik kanvas untuk memilih titik tali yang dipantau. Gelombang pada tali merambat ke kanan. Setiap titik tali hanya bergetar naik-turun, sedangkan pola gelombangnya yang bergeser.</p></header>
-  <div class="lab"><div class="cvw"><canvas id="c2"></canvas><div class="eq mono" id="eq"></div></div>
+  <div class="lab"><div class="cvw"><canvas id="c2" aria-label="Kanvas gelombang berjalan. Klik untuk memilih titik tali yang dipantau."></canvas><div class="eq mono" id="eq"></div></div>
   <div class="side"><div class="panel"><h3>Kontrol</h3><div id="k2"></div><button class="btn p" id="wplay">Jeda</button></div>
   <div class="panel"><h3>Log instrumen</h3><dl id="l2"></dl></div></div></div>
 </section>
 
 <section class="mod" id="m3">
   <header><h1>Transformasi Matriks 2×2</h1><p>Seret ujung panah î dan ĵ untuk membentuk matriks langsung. Setiap titik (x, y) dikalikan matriks M. Garis hijau memperlihatkan bagaimana kisi koordinat ikut berubah.</p></header>
-  <div class="lab"><div class="cvw"><canvas id="c3"></canvas></div>
+  <div class="lab"><div class="cvw"><canvas id="c3" aria-label="Kanvas transformasi matriks. Seret ujung panah untuk mengubah kolom matriks."></canvas></div>
   <div class="side"><div class="panel"><h3>Matriks M</h3>
     <div class="mx"><input class="num" id="ma" type="number" step="any" value="1" aria-label="a"><input class="num" id="mb" type="number" step="any" value="0" aria-label="b"><input class="num" id="mc" type="number" step="any" value="0" aria-label="c"><input class="num" id="md" type="number" step="any" value="1" aria-label="d"></div>
     <button class="btn p w-full mb-3" id="mapply">Terapkan matriks</button>
@@ -130,7 +136,7 @@ main{height:auto}.lab{grid-template-columns:1fr}
 
 <section class="mod" id="m4">
   <header><h1>Turunan &amp; Integral</h1><p>Gerakkan kursor atau jari di atas grafik: garis singgung menunjukkan f′(x), area hijau menunjukkan integral tentu dari a sampai b.</p></header>
-  <div class="lab"><div class="cvw"><canvas id="c4"></canvas></div>
+  <div class="lab"><div class="cvw"><canvas id="c4" aria-label="Grafik fungsi. Gerakkan kursor untuk melihat garis singgung dan integral tentu."></canvas></div>
   <div class="side"><div class="panel"><h3>Fungsi f(x)</h3>
     <input class="num mb-2" id="fx" value="x^3 - 3x + 2" spellcheck="false" aria-label="fungsi f(x)">
     <div id="fe" class="text-xs mb-2" style="color:var(--am);min-height:16px"></div>
@@ -142,7 +148,7 @@ main{height:auto}.lab{grid-template-columns:1fr}
 
 </main>
 </div>
-<button id="aibtn" class="btn p">Tanya AI</button>
+<button id="aibtn" class="btn p" aria-controls="ai" aria-expanded="false">Tanya AI</button>
 <aside id="ai" aria-label="Asisten AI"><div class="aih"><b>Asisten AI</b><button id="aix" class="btn">Tutup</button></div><div id="aimsg" aria-live="polite"></div><div id="aichips"></div><div class="aif"><input class="num" id="aiq" placeholder="Tanya tentang simulasi ini…" aria-label="Pertanyaan"><button class="btn p" id="aigo">Kirim</button></div></aside>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -154,6 +160,7 @@ const sl=(id,l,min,max,st,v,u)=>`<label class="sl"><span>${l}</span><output id="
 const lg=rows=>rows.map(([k,l,u,r])=>`<div class="row ${r?'r':''}"><dt>${l}</dt><dd><b id="v-${k}">0</b> <i>${u||''}</i></dd></div>`).join('');
 let NF='Spline Sans Mono';
 const C={am:'#f59e0b',em:'#10b981',tx:'#e5e5ea',mu:'#6b6b77'};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- helper kanvas ---------- */
 function cv(id){const c=$(id),r=c.getBoundingClientRect(),d=devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.height*d);
@@ -175,7 +182,7 @@ const txt=(c,s,x,y,col,al='left')=>{c.fillStyle=col;c.textAlign=al;c.textBaselin
 /* ---------- Modul 1: Gerak Parabola ---------- */
 $('#k1').innerHTML=pin('p-a','Sudut elevasi (θ)',0,90,90,1,45,'°')+pin('p-v','Kecepatan awal (v₀)',0,500,100,0.5,25,' m/s')+pin('p-h','Tinggi awal (h₀)',0,1000,100,1,0,' m')+'<div class="g"><span>Gravitasi</span><div id="gr"></div></div>';
 $('#l1').innerHTML=lg([['pt','Waktu t','s'],['px','Posisi x','m'],['py','Posisi y','m'],['pvx','Kecepatan vₓ','m/s'],['pvy','Kecepatan v_y','m/s']]);
-const P={t:0},G={g:9.8};
+const P={t:RM?1e9:0},G={g:9.8};
 function pc(){const a=pv('p-a')*Math.PI/180,v=pv('p-v'),h=pv('p-h'),g=G.g,vx=v*Math.cos(a),vy=v*Math.sin(a);
  const T=(vy+Math.sqrt(vy*vy+2*g*h))/g;return{h,g,vx,vy,T,H:h+(vy>0?vy*vy/(2*g):0),R:vx*T}}
 function frameP(dt){const q=pc(),[c,w,h]=cv('#c1');P.t=Math.min(q.T,P.t+dt);
@@ -206,7 +213,7 @@ $('#c1').addEventListener('pointerdown',e=>{e.target.setPointerCapture(e.pointer
 /* ---------- Modul 2: Gelombang Berjalan ---------- */
 $('#k2').innerHTML=pin('w-A','Amplitudo (A)',0.5,3,3,0.1,1.5,' m')+pin('w-f','Frekuensi (f)',0.2,5,2,0.05,0.5,' Hz')+pin('w-l','Panjang gelombang (λ)',1,16,12,0.5,6,' m');
 $('#l2').innerHTML=lg([['wo','ω = 2πf','rad/s'],['wk','k = 2π/λ','rad/m'],['wT','Periode T','s'],['wv','Cepat rambat v','m/s',1],['wx','Titik dipantau x','m'],['wy','Simpangan y titik itu','m']]);
-const W={t:0,x:4,play:!matchMedia('(prefers-reduced-motion:reduce)').matches};
+const W={t:0,x:4,play:!RM};
 if(!W.play)$('#wplay').textContent='Lanjut';
 $('#wplay').onclick=e=>{W.play=!W.play;e.target.textContent=W.play?'Jeda':'Lanjut'};
 const pick=e=>{if(!W.v||!(e.buttons&1))return;W.x=Math.max(0,Math.min(16,Math.round((W.v.x0+(e.clientX-e.target.getBoundingClientRect().left)/W.v.sx)*2)/2))};
@@ -226,7 +233,7 @@ function frameW(dt){if(W.play)W.t+=dt;const[c,w,h]=cv('#c2'),A=pv('w-A'),f=pv('w
 $('#l3').innerHTML=lg([['md','det(M)','',1],['ma','Luas segitiga','satuan²'],['pA','A′ dari (1, 1)'],['pB','B′ dari (3, 1)'],['pC','C′ dari (1, 3)']]);
 const T0=[[1,1],[3,1],[1,3]],M={cur:[1,0,0,1],from:[1,0,0,1],to:[1,0,0,1],t:1},ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const MI=['ma','mb','mc','md'];
-function go(m){m=m.map(n=>+(+n).toFixed(4));MI.forEach((id,i)=>$('#'+id).value=m[i]);M.from=[...M.cur];M.to=m;M.t=0}
+function go(m){m=m.map(n=>+(+n).toFixed(4));MI.forEach((id,i)=>$('#'+id).value=m[i]);M.from=[...M.cur];M.to=m;M.t=RM?1:0;if(RM)M.cur=m}
 $('#mapply').onclick=()=>go(MI.map(id=>+$('#'+id).value||0));
 $('#rot').onclick=()=>{const a=$('#th').value*Math.PI/180;go([Math.cos(a),-Math.sin(a),Math.sin(a),Math.cos(a)])};
 $('#dil').onclick=()=>{const k=+$('#kk').value;go([k,0,0,k])};
@@ -235,7 +242,7 @@ $('#sh').onclick=()=>go([1,1,0,1]);$('#id').onclick=()=>go([1,0,0,1]);
 let drag=-1;const mp=e=>{const r=e.target.getBoundingClientRect();return[M.v.x0+(e.clientX-r.left)/M.v.sx,M.v.y1-(e.clientY-r.top)/M.v.sy]};
 $('#c3').addEventListener('pointerdown',e=>{if(!M.v)return;const[x,y]=mp(e),m=M.cur,d=[Math.hypot(x-m[0],y-m[2]),Math.hypot(x-m[1],y-m[3])];drag=Math.min(...d)<1.2?(d[0]<=d[1]?0:1):-1;if(drag>=0)e.target.setPointerCapture(e.pointerId)});
 $('#c3').addEventListener('pointermove',e=>{if(drag<0)return;const[x,y]=mp(e),q=n=>Math.round(Math.max(-8,Math.min(8,n))*4)/4,m=[...M.cur];m[drag]=q(x);m[drag+2]=q(y);M.cur=m;M.from=m;M.to=m;M.t=1;MI.forEach((id,i)=>$('#'+id).value=m[i])});
-$('#c3').addEventListener('pointerup',()=>drag=-1);
+$('#c3').addEventListener('pointerup',()=>drag=-1);$('#c3').addEventListener('pointercancel',()=>drag=-1);
 const mul=(m,p)=>[m[0]*p[0]+m[1]*p[1],m[2]*p[0]+m[3]*p[1]];
 function frameM(dt){if(M.t<1){M.t=Math.min(1,M.t+dt/.9);const e=ease(M.t);M.cur=M.from.map((a,i)=>a+(M.to[i]-a)*e)}
  const[c,w,h]=cv('#c3'),s=Math.min(w,h)/16,v=V(w,h,w/2,h/2,s,s),m=M.cur;grid(c,w,h,v);M.v=v;
@@ -272,7 +279,7 @@ $('#c4').addEventListener('pointermove',e=>{if(K.v)K.hx=K.v.x0+(e.clientX-e.targ
 function frameK(){const[c,w,h]=cv('#c4');if(K.y0===undefined)range();
  const sy=h/(K.y1-K.y0),v=V(w,h,w/2,K.y1*sy,w/10,sy);K.v=v;grid(c,w,h,v);
  const a=+$('#ia').value||0,b=+$('#ib').value||0,Y=y=>v.Y(Math.max(-1e4,Math.min(1e4,y)));
- c.beginPath();c.moveTo(v.X(a),v.Y(0));const N=Math.max(2,Math.round(Math.abs(b-a)*v.sx/2));
+ c.beginPath();c.moveTo(v.X(a),v.Y(0));const N=Math.max(2,Math.min(2000,Math.round(Math.abs(b-a)*v.sx/2)));
  for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=K.f(x);c.lineTo(v.X(x),Number.isFinite(y)?Y(y):v.Y(0))}
  c.lineTo(v.X(b),v.Y(0));c.closePath();c.fillStyle='rgba(16,185,129,.2)';c.fill();
  c.setLineDash([3,4]);c.strokeStyle=C.em;c.lineWidth=1;c.beginPath();[a,b].forEach(x=>{c.moveTo(v.X(x),0);c.lineTo(v.X(x),h)});c.stroke();c.setLineDash([]);
@@ -299,17 +306,22 @@ function ctx(){const g=k=>$('#v-'+k).textContent;
  return `Kalkulus: f(x)=${$('#fx').value}, batas ${$('#ia').value} sampai ${$('#ib').value}. Kursor di x=${g('kx')}: f=${g('kf')}, f′=${g('kd')}. Integral tentu=${g('ki')}.`}
 function chipsFor(id){$('#aichips').innerHTML='';chips[id].forEach(t=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=()=>ask(t);$('#aichips').append(b)})}
 function msg(k,t){const d=document.createElement('div');d.className='m '+k;d.textContent=t;$('#aimsg').append(d);$('#aimsg').scrollTop=1e9;return d}
-async function ask(q){q=q.trim();if(!q||AI.busy)return;AI.busy=true;$('#aiq').value='';msg('u',q);const b=msg('a','Menyusun jawaban…');
+async function ask(q){q=q.trim();if(!q||AI.busy)return;AI.busy=true;const go=$('#aigo');go.disabled=true;$('#aiq').value='';msg('u',q);const b=msg('a','Menyusun jawaban…');
  const msgs=[...AI.h.slice(-8),{role:'user',content:PROMPT+'\n[KONDISI SIMULASI] '+ctx()+'\n[PERTANYAAN] '+q}];
  try{await sampleReady;let out='';
-  if(sampleFn){const r=await sampleFn(msgs,{cache:false,onText:({text})=>{out=text;b.textContent=text;$('#aimsg').scrollTop=1e9}});out=r.text}
-  else if(AI_ENDPOINT){const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})});out=(await r.json()).text}
+  if(sampleFn){const r=await sampleFn(msgs,{cache:false,onText:({text})=>{out=text;b.textContent=text;$('#aimsg').scrollTop=1e9}});out=(r&&r.text)||out}
+  else if(AI_ENDPOINT){let r;try{r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})})}catch(e){throw{code:'offline'}}
+   let data=null;try{data=await r.json()}catch(e){data=null}
+   if(!r.ok)throw{code:'server',message:data&&typeof data.error==='string'?data.error:'Kesalahan server ('+r.status+').'};
+   out=data&&typeof data.text==='string'?data.text:''}
   else throw{code:'none'};
+  if(!out)throw{code:'empty'};
   b.textContent=out;AI.h.push({role:'user',content:q},{role:'assistant',content:out})}
- catch(e){b.textContent=e.code==='none'?'Asisten AI belum terhubung. Isi AI_ENDPOINT dengan alamat backend Anda, atau buka versi yang diterbitkan di Claude.':e.code==='not_granted'?'Izin AI ditolak. Muat ulang halaman jika ingin mengizinkan.':e.code==='rate_limited'?'Terlalu banyak permintaan. Coba lagi sebentar lagi.':'Jawaban gagal dimuat. Coba kirim ulang.'}
- AI.busy=false}
-const aiOpen=o=>{$('#ai').classList.toggle('on',o);$('#aibtn').style.display=o?'none':'';if(o){if(!$('#aimsg').children.length)msg('a','Halo! Saya tutor untuk modul yang sedang terbuka. Tanyakan konsepnya, atau minta saya menjelaskan angka di simulasi.');$('#aiq').focus()}};
+ catch(e){b.textContent=e&&e.code==='server'&&e.message?e.message:e&&e.code==='offline'?'Tidak bisa menghubungi server AI. Jalankan lewat Vercel (atau "vercel dev") agar /api/chat aktif, lalu pastikan GEMINI_API_KEY terisi.':e&&e.code==='empty'?'Jawaban kosong. Coba kirim ulang.':e&&e.code==='none'?'Asisten AI belum terhubung. Buka halaman lewat Vercel (atau "vercel dev") agar endpoint /api/chat aktif.':e&&e.code==='not_granted'?'Izin AI ditolak. Muat ulang halaman jika ingin mengizinkan.':e&&e.code==='rate_limited'?'Terlalu banyak permintaan. Coba lagi sebentar lagi.':'Jawaban gagal dimuat. Coba kirim ulang.'}
+ finally{AI.busy=false;go.disabled=false}}
+const aiOpen=o=>{$('#ai').classList.toggle('on',o);$('#aibtn').setAttribute('aria-expanded',o?'true':'false');$('#aibtn').style.display=o?'none':'';if(o){if(!$('#aimsg').children.length)msg('a','Halo! Saya tutor untuk modul yang sedang terbuka. Tanyakan konsepnya, atau minta saya menjelaskan angka di simulasi.');$('#aiq').focus()}else if($('#ai').contains(document.activeElement))$('#aibtn').focus()};
 $('#aibtn').onclick=()=>aiOpen(true);$('#aix').onclick=()=>aiOpen(false);$('#aigo').onclick=()=>ask($('#aiq').value);$('#aiq').onkeydown=e=>{if(e.key==='Enter')ask(e.target.value)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ai').classList.contains('on'))aiOpen(false)});
 /* ---------- Pemilih font angka ---------- */
 const FONTS=['Spline Sans Mono','IBM Plex Mono','Space Grotesk','Figtree'];
 function setNF(n){NF=n;document.documentElement.style.setProperty('--nf',"'"+n+"',ui-monospace,monospace");$$('#fonts .btn').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));try{localStorage.setItem('nf',n)}catch(e){}}
@@ -317,14 +329,14 @@ FONTS.forEach(n=>{const b=document.createElement('button');b.className='btn';b.t
 let savedNF=null;try{savedNF=localStorage.getItem('nf')}catch(e){}setNF(FONTS.includes(savedNF)?savedNF:FONTS[0]);
 /* ---------- Navigasi & loop ---------- */
 const mods={m1:frameP,m2:frameW,m3:frameM,m4:frameK};let cur='m1';
-function show(id){cur=id;$$('.mod').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.m===id));history.replaceState(null,'','#'+id);chipsFor(id)}
+function show(id){cur=id;$$('.mod').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>{b.dataset.m===id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});try{history.replaceState(null,'','#'+id)}catch(e){}chipsFor(id)}
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.m));
 document.addEventListener('input',e=>{const t=e.target;
  if(t.type==='range'){const n=$('#n-'+t.id);if(n)n.value=t.value;if(t.id[0]==='p')P.t=0}
  else if(t.id.startsWith('n-')){const r=$('#'+t.id.slice(2)),v=parseFloat(t.value);if(r&&Number.isFinite(v)){r.value=v;if(t.id[2]==='p')P.t=0}}});
 show(mods[location.hash.slice(1)]?location.hash.slice(1):'m1');
 let last=performance.now();
-(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;mods[cur](dt);requestAnimationFrame(loop)})(last);
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{mods[cur](dt)}catch(e){console.error(e)}requestAnimationFrame(loop)})(last);
 </script>
 </body>
 </html>
