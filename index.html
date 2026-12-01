@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -37,7 +37,7 @@ main{min-width:0;display:flex;flex-direction:column;height:100vh}
 .lab{flex:1;min-height:0;display:grid;grid-template-columns:1fr 310px}
 .cvw{position:relative;min-height:340px;border-right:1px solid var(--ln);overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.side{overflow:auto}
+.side{overflow:auto;padding-bottom:120px}
 .panel{border-bottom:1px solid var(--ln);padding:14px 18px}
 .panel h3{font-size:13px;color:var(--mu);margin-bottom:10px;font-weight:500}
 .sl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin-bottom:12px;font-size:13px}
@@ -72,6 +72,27 @@ input.num{background:#0f0f13;border:1px solid var(--ln);color:var(--tx);padding:
 #aichips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
 #aichips .btn{font-size:12px;text-align:left}
 .aif{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 16px;border-top:1px solid var(--ln)}
+.tctl{display:flex;gap:8px;margin-bottom:12px}
+.tctl .btn{flex:1}
+.exrow{display:flex;gap:8px}
+.exrow .btn{flex:1}
+#quizbtn{position:fixed;right:16px;bottom:66px;z-index:20;padding:10px 16px}
+#quiz{position:fixed;inset:0;z-index:40;background:#000000aa;display:grid;place-items:center;padding:16px}
+#quiz[hidden]{display:none}
+.qbox{background:#0d0d10;border:1px solid var(--ln);width:min(560px,100%);max-height:90vh;overflow:auto}
+.qbody{padding:16px;font-size:14px;line-height:1.55}
+.qprog{font-size:12px;color:var(--mu);margin-bottom:10px}
+.qprompt{margin-bottom:12px}
+.qopt{display:block;width:100%;text-align:left;margin-bottom:8px;padding:9px 12px}
+.qopt.ok{border-color:var(--em);color:var(--em)}
+.qopt.no{border-color:#b91c1c;color:#f87171}
+.qopt:disabled{opacity:.9;pointer-events:none}
+.qhint{font-size:12px;color:var(--am);margin:8px 0}
+.qexp{font-size:12px;color:var(--mu);margin:10px 0;border-left:2px solid var(--em);padding-left:10px}
+.qrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qrow .btn{flex:1}
+.qres{text-align:center;padding:8px 0}
+.qres b{font-size:34px;color:var(--em);display:block}
 .nin{display:flex;align-items:center;gap:6px}.nin .num{width:92px;text-align:right;color:var(--am)}.nin i{font-size:11px;color:var(--mu);font-style:normal;min-width:34px}
 .g{margin:2px 0 14px}.g>span{font-size:13px;display:block;margin-bottom:6px}
 #gr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#gr .btn{text-align:center;line-height:1.4}
@@ -101,58 +122,67 @@ main{height:auto}.lab{grid-template-columns:1fr}
   <button data-m="m1">Gerak Parabola</button>
   <button data-m="m2">Gelombang Berjalan</button>
   <h2>Matematika</h2>
-  <button data-m="m3">Transformasi Matriks 2×2</button>
+  <button data-m="m3">Transformasi Matriks 2Ã—2</button>
   <button data-m="m4">Turunan &amp; Integral</button>
   <div id="nfw" class="px-5 pt-6 mt-auto"><div class="text-xs mb-2" style="color:var(--mu)">Font angka</div><div id="fonts"></div></div>
 </nav>
 <main>
 
 <section class="mod" id="m1">
-  <header><h1>Gerak Parabola</h1><p>Seret ujung panah di kanvas untuk membidik. Benda dilempar dengan sudut elevasi θ. Komponen mendatar konstan, komponen tegak dipengaruhi percepatan gravitasi g yang bisa Anda pilih.</p></header>
+  <header><h1>Gerak Parabola</h1><p>Seret ujung panah di kanvas untuk membidik. Benda dilempar dengan sudut elevasi Î¸. Komponen mendatar konstan, komponen tegak dipengaruhi percepatan gravitasi g yang bisa Anda pilih.</p></header>
   <div class="stats"><div><span>H maks (puncak)</span><b id="v-pH">0</b><i>m</i></div><div><span>X maks (jangkauan)</span><b id="v-pR">0</b><i>m</i></div><div><span>T total (waktu terbang)</span><b id="v-pT">0</b><i>s</i></div><div><span>E mekanik (m = 1 kg)</span><b id="v-pE">0</b><i>J</i></div></div>
   <div class="lab"><div class="cvw"><canvas id="c1" aria-label="Kanvas simulasi gerak parabola. Seret untuk mengubah sudut dan kecepatan awal."></canvas></div>
-  <div class="side"><div class="panel"><h3>Kontrol</h3><div id="k1"></div><button class="btn p w-full" id="replay">Jalankan simulasi</button></div>
+  <div class="side"><div class="panel"><h3>Kontrol</h3><div id="k1"></div>
+    <div class="tctl"><button class="btn p" id="p-play" aria-pressed="false">Main</button><button class="btn" id="replay">Putar ulang</button></div>
+    <label class="sl"><span>Waktu t</span><output id="o-p-t">0 s</output><input type="range" id="tp" min="0" max="1000" step="1" value="0" aria-label="Waktu simulasi"></label></div>
   <div class="panel"><h3>Log instrumen</h3><dl id="l1"></dl></div></div></div>
 </section>
 
 <section class="mod" id="m2">
   <header><h1>Gelombang Berjalan</h1><p>Klik kanvas untuk memilih titik tali yang dipantau. Gelombang pada tali merambat ke kanan. Setiap titik tali hanya bergetar naik-turun, sedangkan pola gelombangnya yang bergeser.</p></header>
   <div class="lab"><div class="cvw"><canvas id="c2" aria-label="Kanvas gelombang berjalan. Klik untuk memilih titik tali yang dipantau."></canvas><div class="eq mono" id="eq"></div></div>
-  <div class="side"><div class="panel"><h3>Kontrol</h3><div id="k2"></div><button class="btn p" id="wplay">Jeda</button></div>
+  <div class="side"><div class="panel"><h3>Kontrol</h3><div id="k2"></div>
+    <div class="tctl"><button class="btn p" id="wplay" aria-pressed="true">Jeda</button></div>
+    <label class="sl"><span>Waktu t</span><output id="o-w-t">0 s</output><input type="range" id="tw" min="0" max="1000" step="1" value="0" aria-label="Waktu gelombang"></label></div>
   <div class="panel"><h3>Log instrumen</h3><dl id="l2"></dl></div></div></div>
 </section>
 
 <section class="mod" id="m3">
-  <header><h1>Transformasi Matriks 2×2</h1><p>Seret ujung panah î dan ĵ untuk membentuk matriks langsung. Setiap titik (x, y) dikalikan matriks M. Garis hijau memperlihatkan bagaimana kisi koordinat ikut berubah.</p></header>
+  <header><h1>Transformasi Matriks 2Ã—2</h1><p>Seret ujung panah Ã® dan Äµ untuk membentuk matriks langsung. Setiap titik (x, y) dikalikan matriks M. Garis hijau memperlihatkan bagaimana kisi koordinat ikut berubah.</p></header>
   <div class="lab"><div class="cvw"><canvas id="c3" aria-label="Kanvas transformasi matriks. Seret ujung panah untuk mengubah kolom matriks."></canvas></div>
   <div class="side"><div class="panel"><h3>Matriks M</h3>
     <div class="mx"><input class="num" id="ma" type="number" step="any" value="1" aria-label="a"><input class="num" id="mb" type="number" step="any" value="0" aria-label="b"><input class="num" id="mc" type="number" step="any" value="0" aria-label="c"><input class="num" id="md" type="number" step="any" value="1" aria-label="d"></div>
     <button class="btn p w-full mb-3" id="mapply">Terapkan matriks</button>
-    <div class="grid grid-cols-[1fr_auto] gap-2 mb-2"><input class="num" id="th" type="number" value="45" aria-label="sudut θ derajat"><button class="btn" id="rot">Rotasi θ (°)</button></div>
+    <div class="grid grid-cols-[1fr_auto] gap-2 mb-2"><input class="num" id="th" type="number" value="45" aria-label="sudut Î¸ derajat"><button class="btn" id="rot">Rotasi Î¸ (Â°)</button></div>
     <div class="grid grid-cols-[1fr_auto] gap-2 mb-3"><input class="num" id="kk" type="number" step="any" value="1.5" aria-label="skala k"><button class="btn" id="dil">Dilatasi skala k</button></div>
     <div class="flex flex-wrap gap-2"><button class="btn" id="rx">Refleksi sumbu x</button><button class="btn" id="ry">Refleksi sumbu y</button><button class="btn" id="ryx">Refleksi y = x</button><button class="btn" id="sh">Geser</button><button class="btn" id="id">Reset</button></div></div>
   <div class="panel"><h3>Log instrumen</h3><dl id="l3"></dl></div></div></div>
 </section>
 
 <section class="mod" id="m4">
-  <header><h1>Turunan &amp; Integral</h1><p>Gerakkan kursor atau jari di atas grafik: garis singgung menunjukkan f′(x), area hijau menunjukkan integral tentu dari a sampai b.</p></header>
-  <div class="lab"><div class="cvw"><canvas id="c4" aria-label="Grafik fungsi. Gerakkan kursor untuk melihat garis singgung dan integral tentu."></canvas></div>
+  <header><h1>Turunan &amp; Integral</h1><p>Gerakkan kursor di atas grafik: garis singgung menunjukkan fâ€²(x), area hijau menunjukkan integral tentu dari a sampai b. Gulir untuk zoom, seret untuk menggeser grafik.</p></header>
+  <div class="lab"><div class="cvw"><canvas id="c4" aria-label="Grafik fungsi. Gulir untuk zoom dan seret untuk menggeser. Gerakkan kursor untuk melihat garis singgung dan integral tentu."></canvas></div>
   <div class="side"><div class="panel"><h3>Fungsi f(x)</h3>
     <input class="num mb-2" id="fx" value="x^3 - 3x + 2" spellcheck="false" aria-label="fungsi f(x)">
     <div id="fe" class="text-xs mb-2" style="color:var(--am);min-height:16px"></div>
     <div class="flex flex-wrap gap-2 mb-3"><button class="btn ex">x^3 - 3x + 2</button><button class="btn ex">sin(x)</button><button class="btn ex">x^2/2 - 2</button><button class="btn ex">exp(-x^2)*3</button></div>
     <div class="grid grid-cols-2 gap-2"><label class="text-xs" style="color:var(--mu)">batas bawah a<input class="num" id="ia" type="number" step="any" value="-2"></label><label class="text-xs" style="color:var(--mu)">batas atas b<input class="num" id="ib" type="number" step="any" value="1"></label></div>
-    <p class="text-xs mt-3" style="color:var(--mu)">Gunakan x, + − * / ^, sin cos tan sqrt exp ln log abs pi e.</p></div>
+    <p class="text-xs mt-3" style="color:var(--mu)">Gunakan x, + âˆ’ * / ^, sin cos tan sqrt exp ln log abs pi e.</p>
+    <div class="tctl" style="margin-top:10px"><button class="btn" id="kzo">Zoom âˆ’</button><button class="btn" id="kzi">Zoom +</button><button class="btn" id="kreset">Reset tampilan</button></div></div>
   <div class="panel"><h3>Log instrumen</h3><dl id="l4"></dl></div></div></div>
 </section>
 
 </main>
 </div>
+<button id="quizbtn" class="btn" aria-controls="quiz" aria-expanded="false">Kuis</button>
+<div id="quiz" role="dialog" aria-modal="true" aria-labelledby="qtitle" hidden>
+  <div class="qbox"><div class="aih"><b id="qtitle">Kuis</b><button id="qx" class="btn">Tutup</button></div><div id="qbody" class="qbody"></div></div>
+</div>
 <button id="aibtn" class="btn p" aria-controls="ai" aria-expanded="false">Tanya AI</button>
-<aside id="ai" aria-label="Asisten AI"><div class="aih"><b>Asisten AI</b><button id="aix" class="btn">Tutup</button></div><div id="aimsg" aria-live="polite"></div><div id="aichips"></div><div class="aif"><input class="num" id="aiq" placeholder="Tanya tentang simulasi ini…" aria-label="Pertanyaan"><button class="btn p" id="aigo">Kirim</button></div></aside>
+<aside id="ai" aria-label="Asisten AI"><div class="aih"><b>Asisten AI</b><button id="aix" class="btn">Tutup</button></div><div id="aimsg" aria-live="polite"></div><div id="aichips"></div><div class="aif"><input class="num" id="aiq" placeholder="Tanya tentang simulasi iniâ€¦" aria-label="Pertanyaan"><button class="btn p" id="aigo">Kirim</button></div></aside>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const f2=(n,d=2)=>Number.isFinite(n)?(Math.abs(n)<5e-9?0:n).toFixed(d):'—';
+const f2=(n,d=2)=>Number.isFinite(n)?(Math.abs(n)<5e-9?0:n).toFixed(d):'â€”';
 const set=(k,v)=>{$('#v-'+k).textContent=v};
 const pv=id=>{const n=$('#n-'+id),v=parseFloat(n.value);return Number.isFinite(v)?Math.min(+n.max,Math.max(+n.min,v)):+n.min};
 const pin=(id,l,min,max,rmax,st,v,u)=>`<div class="sl"><span>${l}</span><span class="nin"><input class="num" type="number" id="n-${id}" min="${min}" max="${max}" step="${st}" value="${v}" inputmode="decimal" aria-label="${l}"><i>${u}</i></span><input type="range" id="${id}" min="${min}" max="${rmax}" step="${st}" value="${v}" data-u="${u}" aria-label="${l} (slider)"></div>`;
@@ -180,12 +210,17 @@ function grid(c,w,h,v){c.fillStyle='#0a0a0c';c.fillRect(0,0,w,h);const sx=step(v
 const txt=(c,s,x,y,col,al='left')=>{c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.font='11px "'+NF+'",monospace';c.fillText(s,x,y)};
 
 /* ---------- Modul 1: Gerak Parabola ---------- */
-$('#k1').innerHTML=pin('p-a','Sudut elevasi (θ)',0,90,90,1,45,'°')+pin('p-v','Kecepatan awal (v₀)',0,500,100,0.5,25,' m/s')+pin('p-h','Tinggi awal (h₀)',0,1000,100,1,0,' m')+'<div class="g"><span>Gravitasi</span><div id="gr"></div></div>';
-$('#l1').innerHTML=lg([['pt','Waktu t','s'],['px','Posisi x','m'],['py','Posisi y','m'],['pvx','Kecepatan vₓ','m/s'],['pvy','Kecepatan v_y','m/s']]);
-const P={t:RM?1e9:0},G={g:9.8};
+$('#k1').innerHTML=pin('p-a','Sudut elevasi (Î¸)',0,90,90,1,45,'Â°')+pin('p-v','Kecepatan awal (vâ‚€)',0,500,100,0.5,25,' m/s')+pin('p-h','Tinggi awal (hâ‚€)',0,1000,100,1,0,' m')+'<div class="g"><span>Gravitasi</span><div id="gr"></div></div>';
+$('#l1').innerHTML=lg([['pt','Waktu t','s'],['px','Posisi x','m'],['py','Posisi y','m'],['pvx','Kecepatan vâ‚“','m/s'],['pvy','Kecepatan v_y','m/s']]);
+const P={t:RM?1e9:0,play:!RM,scrub:false},G={g:9.8};
+const pPlay=$('#p-play'),pT=$('#tp'),pTOut=$('#o-p-t');
+function syncP(){pPlay.textContent=P.play?'Jeda':'Main';pPlay.setAttribute('aria-pressed',P.play?'true':'false')}
+syncP();
 function pc(){const a=pv('p-a')*Math.PI/180,v=pv('p-v'),h=pv('p-h'),g=G.g,vx=v*Math.cos(a),vy=v*Math.sin(a);
  const T=(vy+Math.sqrt(vy*vy+2*g*h))/g;return{h,g,vx,vy,T,H:h+(vy>0?vy*vy/(2*g):0),R:vx*T}}
-function frameP(dt){const q=pc(),[c,w,h]=cv('#c1');P.t=Math.min(q.T,P.t+dt);
+function frameP(dt){const q=pc(),[c,w,h]=cv('#c1');
+ if(P.t>q.T)P.t=q.T;
+ if(P.play&&!P.scrub){P.t=Math.min(q.T,P.t+dt);if(q.T>0&&P.t>=q.T){P.play=false;syncP()}}
  const s=Math.min((w-80)/(Math.max(q.R,5)*1.1),(h-70)/(Math.max(q.H,3)*1.25)),v=V(w,h,40,h-32,s,s);grid(c,w,h,v);P.v=v;
  const pos=t=>[q.vx*t,q.h+q.vy*t-.5*q.g*t*t];
  c.strokeStyle='#3b3b45';c.lineWidth=1;c.setLineDash([3,5]);c.beginPath();
@@ -201,36 +236,53 @@ function frameP(dt){const q=pc(),[c,w,h]=cv('#c1');P.t=Math.min(q.T,P.t+dt);
  c.strokeStyle=C.tx;c.beginPath();c.moveTo(v.X(x),v.Y(y));c.lineTo(v.X(x),v.Y(y)-vy*k);c.stroke();
  c.fillStyle=C.am;c.beginPath();c.arc(v.X(x),v.Y(y),6,0,7);c.fill();
  {const a=pv('p-a')*Math.PI/180,L=pv('p-v')*.22,hx=L*Math.cos(a),hy=q.h+L*Math.sin(a);c.strokeStyle=C.am;c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(v.X(0),v.Y(q.h));c.lineTo(v.X(hx),v.Y(hy));c.stroke();c.setLineDash([]);c.beginPath();c.arc(v.X(hx),v.Y(hy),8,0,7);c.stroke()}
- set('pt',f2(P.t));set('px',f2(x));set('py',f2(y));set('pvx',f2(q.vx));set('pvy',f2(vy));set('pT',f2(q.T));set('pH',f2(q.H));set('pR',f2(q.R));set('pE',f2(.5*(q.vx*q.vx+q.vy*q.vy)+q.g*q.h))}
-$('#replay').onclick=()=>{P.t=0};
-[['Bulan',1.62],['Mars',3.71],['Bumi',9.8]].forEach(([n,g])=>{const b=document.createElement('button');b.className='btn';b.innerHTML=n+'<br><i class="mono" style="font-size:11px;color:var(--mu);font-style:normal">'+g+' m/s²</i>';b.setAttribute('aria-pressed',g===G.g);
- b.onclick=()=>{G.g=g;P.t=0;$$('#gr .btn').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#gr').append(b)});
+ set('pt',f2(P.t));set('px',f2(x));set('py',f2(y));set('pvx',f2(q.vx));set('pvy',f2(vy));set('pT',f2(q.T));set('pH',f2(q.H));set('pR',f2(q.R));set('pE',f2(.5*(q.vx*q.vx+q.vy*q.vy)+q.g*q.h));
+ if(!P.scrub)pT.value=Math.round((q.T>0?P.t/q.T:0)*1000);
+ pTOut.textContent=f2(P.t)+' / '+f2(q.T)+' s'}
+$('#replay').onclick=()=>{P.t=0;P.play=true;P.scrub=false;syncP()};
+pPlay.onclick=()=>{if(!P.play&&P.t>=pc().T-1e-9)P.t=0;P.play=!P.play;syncP()};
+pT.addEventListener('pointerdown',()=>{P.scrub=true});
+pT.addEventListener('pointerup',()=>{P.scrub=false});
+pT.addEventListener('pointercancel',()=>{P.scrub=false});
+pT.addEventListener('input',()=>{P.t=(+pT.value/1000)*pc().T;P.play=false;syncP()});
+[['Bulan',1.62],['Mars',3.71],['Bumi',9.8]].forEach(([n,g])=>{const b=document.createElement('button');b.className='btn';b.innerHTML=n+'<br><i class="mono" style="font-size:11px;color:var(--mu);font-style:normal">'+g+' m/sÂ²</i>';b.setAttribute('aria-pressed',g===G.g);
+ b.onclick=()=>{G.g=g;P.t=0;P.play=!RM;syncP();$$('#gr .btn').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#gr').append(b)});
 const setSl=(id,val)=>{$('#'+id).value=val;$('#n-'+id).value=val};
 const aim=e=>{if(!P.v||!(e.buttons&1))return;const r=e.target.getBoundingClientRect(),x=P.v.x0+(e.clientX-r.left)/P.v.sx,y=P.v.y1-(e.clientY-r.top)/P.v.sy,dx=Math.max(0,x),dy=y-(pv('p-h'));
  setSl('p-a',Math.round(Math.min(90,Math.max(0,Math.atan2(dy,dx)*180/Math.PI))));setSl('p-v',Math.round(Math.min(100,Math.max(1,Math.hypot(dx,dy)/.22))));P.t=0};
 $('#c1').addEventListener('pointerdown',e=>{e.target.setPointerCapture(e.pointerId);aim(e)});$('#c1').addEventListener('pointermove',aim);
 
 /* ---------- Modul 2: Gelombang Berjalan ---------- */
-$('#k2').innerHTML=pin('w-A','Amplitudo (A)',0.5,3,3,0.1,1.5,' m')+pin('w-f','Frekuensi (f)',0.2,5,2,0.05,0.5,' Hz')+pin('w-l','Panjang gelombang (λ)',1,16,12,0.5,6,' m');
-$('#l2').innerHTML=lg([['wo','ω = 2πf','rad/s'],['wk','k = 2π/λ','rad/m'],['wT','Periode T','s'],['wv','Cepat rambat v','m/s',1],['wx','Titik dipantau x','m'],['wy','Simpangan y titik itu','m']]);
-const W={t:0,x:4,play:!RM};
-if(!W.play)$('#wplay').textContent='Lanjut';
-$('#wplay').onclick=e=>{W.play=!W.play;e.target.textContent=W.play?'Jeda':'Lanjut'};
+$('#k2').innerHTML=pin('w-A','Amplitudo (A)',0.5,3,3,0.1,1.5,' m')+pin('w-f','Frekuensi (f)',0.2,5,2,0.05,0.5,' Hz')+pin('w-l','Panjang gelombang (Î»)',1,16,12,0.5,6,' m');
+$('#l2').innerHTML=lg([['wo','Ï‰ = 2Ï€f','rad/s'],['wk','k = 2Ï€/Î»','rad/m'],['wT','Periode T','s'],['wv','Cepat rambat v','m/s',1],['wx','Titik dipantau x','m'],['wy','Simpangan y titik itu','m']]);
+const W={t:0,x:4,play:!RM,scrub:false};
+const wPlay=$('#wplay'),wSlider=$('#tw'),wTOut=$('#o-w-t');
+function syncW(){wPlay.textContent=W.play?'Jeda':'Lanjut';wPlay.setAttribute('aria-pressed',W.play?'true':'false')}
+syncW();
+wPlay.onclick=()=>{W.play=!W.play;syncW()};
+wSlider.addEventListener('pointerdown',()=>{W.scrub=true});
+wSlider.addEventListener('pointerup',()=>{W.scrub=false});
+wSlider.addEventListener('pointercancel',()=>{W.scrub=false});
+wSlider.addEventListener('input',()=>{const T=1/pv('w-f');W.t=(+wSlider.value/1000)*T;W.play=false;syncW()});
 const pick=e=>{if(!W.v||!(e.buttons&1))return;W.x=Math.max(0,Math.min(16,Math.round((W.v.x0+(e.clientX-e.target.getBoundingClientRect().left)/W.v.sx)*2)/2))};
 $('#c2').addEventListener('pointerdown',pick);$('#c2').addEventListener('pointermove',pick);
-function frameW(dt){if(W.play)W.t+=dt;const[c,w,h]=cv('#c2'),A=pv('w-A'),f=pv('w-f'),L=pv('w-l'),om=2*Math.PI*f,k=2*Math.PI/L;
+function frameW(dt){const[c,w,h]=cv('#c2'),A=pv('w-A'),f=pv('w-f'),L=pv('w-l'),om=2*Math.PI*f,k=2*Math.PI/L,T=1/f;
+ if(W.play&&!W.scrub)W.t=(W.t+dt)%T;
+ let phase=W.t%T;if(phase<0)phase+=T;if(phase===0&&W.t>0)phase=T;
  const v=V(w,h,36,h/2,(w-56)/16,(h/2-26)/3.5);grid(c,w,h,v);W.v=v;
  const y=x=>A*Math.sin(om*W.t-k*x);
  c.setLineDash([4,4]);c.strokeStyle='#3b3b45';c.beginPath();[A,-A].forEach(a=>{c.moveTo(v.X(0),v.Y(a));c.lineTo(v.X(16),v.Y(a))});c.stroke();c.setLineDash([]);
  c.strokeStyle=C.em;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=320;i++){const x=i/20;i?c.lineTo(v.X(x),v.Y(y(x))):c.moveTo(v.X(x),v.Y(y(x)))}c.stroke();
  for(let i=0;i<=32;i++){const x=i/2;c.fillStyle=x===W.x?C.am:'#9a9aa6';c.beginPath();c.arc(v.X(x),v.Y(y(x)),x===W.x?6:2.5,0,7);c.fill()}
  c.strokeStyle=C.am;c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(v.X(W.x),v.Y(0));c.lineTo(v.X(W.x),v.Y(y(W.x)));c.stroke();c.setLineDash([]);
- txt(c,'λ = '+L+' m',v.X(16)-6,v.Y(A)-10,C.mu,'right');
- $('#eq').innerHTML=`y = A sin(ωt − kx)<br>y = <em>${f2(A,1)}</em> sin(<em>${f2(om)}</em>t − <em>${f2(k)}</em>x)<br>ω = 2π·${f2(f)} · k = 2π/${L}`;
- set('wo',f2(om));set('wk',f2(k));set('wT',f2(1/f));set('wv',f2(L*f));set('wy',f2(y(W.x)));set('wx',f2(W.x,1))}
+ txt(c,'Î» = '+L+' m',v.X(16)-6,v.Y(A)-10,C.mu,'right');
+ $('#eq').innerHTML=`y = A sin(Ï‰t âˆ’ kx)<br>y = <em>${f2(A,1)}</em> sin(<em>${f2(om)}</em>t âˆ’ <em>${f2(k)}</em>x)<br>Ï‰ = 2Ï€Â·${f2(f)} Â· k = 2Ï€/${L}`;
+ set('wo',f2(om));set('wk',f2(k));set('wT',f2(T));set('wv',f2(L*f));set('wy',f2(y(W.x)));set('wx',f2(W.x,1));
+ if(!W.scrub)wSlider.value=Math.round((phase/T)*1000);
+ wTOut.textContent=f2(phase)+' / '+f2(T)+' s'}
 
 /* ---------- Modul 3: Matriks ---------- */
-$('#l3').innerHTML=lg([['md','det(M)','',1],['ma','Luas segitiga','satuan²'],['pA','A′ dari (1, 1)'],['pB','B′ dari (3, 1)'],['pC','C′ dari (1, 3)']]);
+$('#l3').innerHTML=lg([['md','det(M)','',1],['ma','Luas segitiga','satuanÂ²'],['pA','Aâ€² dari (1, 1)'],['pB','Bâ€² dari (3, 1)'],['pC','Câ€² dari (1, 3)']]);
 const T0=[[1,1],[3,1],[1,3]],M={cur:[1,0,0,1],from:[1,0,0,1],to:[1,0,0,1],t:1},ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const MI=['ma','mb','mc','md'];
 function go(m){m=m.map(n=>+(+n).toFixed(4));MI.forEach((id,i)=>$('#'+id).value=m[i]);M.from=[...M.cur];M.to=m;M.t=RM?1:0;if(RM)M.cur=m}
@@ -252,13 +304,13 @@ function frameM(dt){if(M.t<1){M.t=Math.min(1,M.t+dt/.9);const e=ease(M.t);M.cur=
  const tri=(pts,fill,stroke,dash,lab)=>{c.setLineDash(dash);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(v.X(p[0]),v.Y(p[1])):c.moveTo(v.X(p[0]),v.Y(p[1])));c.closePath();if(fill){c.fillStyle=fill;c.fill()}c.strokeStyle=stroke;c.lineWidth=2;c.stroke();c.setLineDash([]);
   pts.forEach((p,i)=>txt(c,lab[i],v.X(p[0])+9,v.Y(p[1])-9,stroke))};
  tri(T0,null,'#6b6b77',[5,4],['A','B','C']);
- const T1=T0.map(p=>mul(m,p));tri(T1,'rgba(245,158,11,.2)',C.am,[],['A′','B′','C′']);
- [[1,0,'î'],[0,1,'ĵ']].forEach(([a,b,l])=>{const p=mul(m,[a,b]);c.strokeStyle=C.em;c.lineWidth=2;c.beginPath();c.moveTo(v.X(0),v.Y(0));c.lineTo(v.X(p[0]),v.Y(p[1]));c.stroke();txt(c,l,v.X(p[0])+8,v.Y(p[1])+10,C.em)});
+ const T1=T0.map(p=>mul(m,p));tri(T1,'rgba(245,158,11,.2)',C.am,[],['Aâ€²','Bâ€²','Câ€²']);
+ [[1,0,'Ã®'],[0,1,'Äµ']].forEach(([a,b,l])=>{const p=mul(m,[a,b]);c.strokeStyle=C.em;c.lineWidth=2;c.beginPath();c.moveTo(v.X(0),v.Y(0));c.lineTo(v.X(p[0]),v.Y(p[1]));c.stroke();txt(c,l,v.X(p[0])+8,v.Y(p[1])+10,C.em)});
  [[m[0],m[2]],[m[1],m[3]]].forEach(p=>{c.strokeStyle=C.am;c.lineWidth=1.5;c.beginPath();c.arc(v.X(p[0]),v.Y(p[1]),9,0,7);c.stroke()});const d=m[0]*m[3]-m[1]*m[2];set('md',f2(d,3));set('ma',f2(2*Math.abs(d),3));
  ['A','B','C'].forEach((k,i)=>set('p'+k,'('+f2(T1[i][0])+', '+f2(T1[i][1])+')'))}
 
 /* ---------- Modul 4: Kalkulus ---------- */
-$('#l4').innerHTML=lg([['kx','x'],['kf','f(x)'],['kd',"f′(x) = kemiringan",'',1],['kt','Garis singgung'],['ki','∫ f(x) dx dari a ke b','',1]]);
+$('#l4').innerHTML=lg([['kx','x'],['kf','f(x)'],['kd',"fâ€²(x) = kemiringan",'',1],['kt','Garis singgung'],['ki','âˆ« f(x) dx dari a ke b','',1]]);
 const FN={sin:'Math.sin',cos:'Math.cos',tan:'Math.tan',sqrt:'Math.sqrt',exp:'Math.exp',abs:'Math.abs',ln:'Math.log',log:'Math.log10',pi:'Math.PI',e:'Math.E',x:'x'};
 function parseF(s){let t=s.toLowerCase().replace(/\s+/g,'').replace(/\^/g,'**');
  if(!t)throw Error('Fungsi masih kosong.');
@@ -267,17 +319,33 @@ function parseF(s){let t=s.toLowerCase().replace(/\s+/g,'').replace(/\^/g,'**');
  t=t.replace(/(^|[(+\-/,*])-/g,(m,p,i)=>p==='*'&&t[i-1]==='*'?m:p+'-1*').replace(/(\d|\))(?=[xM])/g,'$1*').replace(/\)(?=\()/g,')*').replace(/x(?=[xM(\d])/g,'x*');
  let f;try{f=new Function('x','return '+t)}catch(e){throw Error('Penulisan fungsi belum benar.')}
  try{if(typeof f(.5)!=='number')throw 0}catch(e){throw Error('Fungsi tidak bisa dihitung.')}return f}
-const K={f:x=>x**3-3*x+2,hx:1.5,v:null};
+const K={f:x=>x**3-3*x+2,hx:1.5,v:null,cx:0,cy:0,zoom:1,drag:null};
 const df=x=>(K.f(x+1e-5)-K.f(x-1e-5))/2e-5;
 function range(){let lo=0,hi=0;for(let i=0;i<=400;i++){const y=K.f(-5+i/40);if(Number.isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y)}}
  lo=Math.max(lo,-60);hi=Math.min(hi,60);if(hi-lo<2){hi+=1;lo-=1}const p=(hi-lo)*.12;K.y0=lo-p;K.y1=hi+p}
 function simpson(a,b,n=400){const h=(b-a)/n;let s=K.f(a)+K.f(b);for(let i=1;i<n;i++)s+=K.f(a+i*h)*(i%2?4:2);return s*h/3}
-function setF(src){try{K.f=parseF(src);$('#fe').textContent='';range()}catch(e){$('#fe').textContent=e.message}}
+function setF(src){try{K.f=parseF(src);$('#fe').textContent='';range();K.cx=0;K.cy=(K.y0+K.y1)/2;K.zoom=1}catch(e){$('#fe').textContent=e.message}}
 $('#fx').oninput=e=>setF(e.target.value);
 $$('.ex').forEach(b=>b.onclick=()=>{$('#fx').value=b.textContent;setF(b.textContent)});
-$('#c4').addEventListener('pointermove',e=>{if(K.v)K.hx=K.v.x0+(e.clientX-e.target.getBoundingClientRect().left)/K.v.sx});
-function frameK(){const[c,w,h]=cv('#c4');if(K.y0===undefined)range();
- const sy=h/(K.y1-K.y0),v=V(w,h,w/2,K.y1*sy,w/10,sy);K.v=v;grid(c,w,h,v);
+function zoomKAt(clientX,clientY,f){
+ const el=$('#c4'),r=el.getBoundingClientRect(),mx=clientX-r.left,my=clientY-r.top,w=r.width,h=r.height;
+ if(!K.v||K.y0===undefined)return;
+ const wx=K.v.x0+mx/K.v.sx,wy=K.v.y1-my/K.v.sy;
+ K.zoom=Math.max(0.02,Math.min(50,(K.zoom||1)*f));
+ const sx=w/10*K.zoom,sy=h/(K.y1-K.y0)*K.zoom;
+ K.cx=wx-(mx-w/2)/sx;K.cy=wy+(my-h/2)/sy}
+$('#c4').addEventListener('pointerdown',e=>{const r=e.target.getBoundingClientRect();K.drag={x:e.clientX,y:e.clientY,cx:K.cx,cy:K.cy};if(K.v)K.hx=Math.max(K.v.x0,Math.min(K.v.x1,K.v.x0+(e.clientX-r.left)/K.v.sx));try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
+$('#c4').addEventListener('pointermove',e=>{if(!K.v)return;const r=e.target.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ if(K.drag){K.cx=K.drag.cx-(e.clientX-K.drag.x)/K.v.sx;K.cy=K.drag.cy+(e.clientY-K.drag.y)/K.v.sy}
+ K.hx=Math.max(K.v.x0,Math.min(K.v.x1,K.v.x0+mx/K.v.sx))});
+$('#c4').addEventListener('pointerup',()=>{K.drag=null});
+$('#c4').addEventListener('pointercancel',()=>{K.drag=null});
+$('#c4').addEventListener('wheel',e=>{e.preventDefault();zoomKAt(e.clientX,e.clientY,Math.max(.5,Math.min(2,Math.exp(-e.deltaY*.0015))))},{passive:false});
+$('#kzo').onclick=()=>{const r=$('#c4').getBoundingClientRect();zoomKAt(r.left+r.width/2,r.top+r.height/2,1/1.3)};
+$('#kzi').onclick=()=>{const r=$('#c4').getBoundingClientRect();zoomKAt(r.left+r.width/2,r.top+r.height/2,1.3)};
+$('#kreset').onclick=()=>{K.zoom=1;K.cx=0;K.cy=(K.y0+K.y1)/2};
+function frameK(){const[c,w,h]=cv('#c4');if(K.y0===undefined){range();K.cx=0;K.cy=(K.y0+K.y1)/2;K.zoom=1}
+ const z=K.zoom||1,sx=w/10*z,sy=h/(K.y1-K.y0)*z,v=V(w,h,w/2-K.cx*sx,h/2+K.cy*sy,sx,sy);K.v=v;grid(c,w,h,v);
  const a=+$('#ia').value||0,b=+$('#ib').value||0,Y=y=>v.Y(Math.max(-1e4,Math.min(1e4,y)));
  c.beginPath();c.moveTo(v.X(a),v.Y(0));const N=Math.max(2,Math.min(2000,Math.round(Math.abs(b-a)*v.sx/2)));
  for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=K.f(x);c.lineTo(v.X(x),Number.isFinite(y)?Y(y):v.Y(0))}
@@ -286,27 +354,27 @@ function frameK(){const[c,w,h]=cv('#c4');if(K.y0===undefined)range();
  c.strokeStyle=C.tx;c.lineWidth=2;c.beginPath();let ok=false,py=0;
  for(let px=0;px<=w;px+=1.5){const y=K.f(v.x0+px/v.sx);if(!Number.isFinite(y)||Math.abs(y)>1e5){ok=false;continue}const yy=v.Y(y);
   if(ok&&Math.abs(yy-py)<h*2)c.lineTo(px,yy);else c.moveTo(px,yy);ok=true;py=yy}c.stroke();
- const x0=Math.max(-5,Math.min(5,K.hx)),y0=K.f(x0),m=df(x0);
+ const x0=Math.max(v.x0,Math.min(v.x1,K.hx)),y0=K.f(x0),m=df(x0);
  if(Number.isFinite(y0)&&Number.isFinite(m)){
   c.strokeStyle=C.am;c.lineWidth=1.5;c.beginPath();c.moveTo(0,v.Y(y0+m*(v.x0-x0)));c.lineTo(w,v.Y(y0+m*(v.x1-x0)));c.stroke();
   c.fillStyle=C.am;c.beginPath();c.arc(v.X(x0),v.Y(y0),6,0,7);c.fill();
-  set('kx',f2(x0,3));set('kf',f2(y0,3));set('kd',f2(m,3));set('kt','y = '+f2(m)+'x '+(y0-m*x0<0?'− ':'+ ')+f2(Math.abs(y0-m*x0)))}
- else{set('kx',f2(x0,3));set('kf','tidak terdefinisi');set('kd','—');set('kt','—')}
+  set('kx',f2(x0,3));set('kf',f2(y0,3));set('kd',f2(m,3));set('kt','y = '+f2(m)+'x '+(y0-m*x0<0?'âˆ’ ':'+ ')+f2(Math.abs(y0-m*x0)))}
+ else{set('kx',f2(x0,3));set('kf','tidak terdefinisi');set('kd','â€”');set('kt','â€”')}
  set('ki',f2(simpson(a,b),4))}
 
 /* ---------- Asisten AI ---------- */
 const AI_ENDPOINT='/api/chat';/* opsional untuk file mandiri: URL backend Anda (POST {messages}) yang membalas {text}. Jangan taruh API key di sini. */
 let sampleFn=null;const sampleReady=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).then(s=>{sampleFn=s},()=>{});
 const AI={h:[],busy:false},PROMPT='Kamu tutor Fisika/Matematika SMA (Kurikulum Merdeka) di dalam laboratorium simulasi. Jawab dalam bahasa Indonesia, maksimal sekitar 150 kata, tulis rumus sebagai teks biasa. Kaitkan jawaban dengan angka pada kondisi simulasi, dan ajak siswa mencoba mengubah slider atau menyeret objek. Jika pertanyaannya soal latihan, beri petunjuk bertahap, jangan langsung seluruh jawabannya.';
-const chips={m1:['Mengapa 45° memberi jarak terjauh?','Apa efek tinggi awal pada waktu terbang?','Jelaskan kondisi simulasi sekarang'],m2:['Apa beda kecepatan gelombang dan kecepatan partikel?','Mengapa v = λ·f?','Jelaskan persamaan yang tampil'],m3:['Apa arti determinan di sini?','Mengapa kolom matriks adalah hasil î dan ĵ?','Jelaskan kondisi simulasi sekarang'],m4:['Apa arti f′(x) = 0?','Bagaimana integral tentu berhubungan dengan luas?','Jelaskan titik kursor sekarang']};
+const chips={m1:['Mengapa 45Â° memberi jarak terjauh?','Apa efek tinggi awal pada waktu terbang?','Jelaskan kondisi simulasi sekarang'],m2:['Apa beda kecepatan gelombang dan kecepatan partikel?','Mengapa v = Î»Â·f?','Jelaskan persamaan yang tampil'],m3:['Apa arti determinan di sini?','Mengapa kolom matriks adalah hasil Ã® dan Äµ?','Jelaskan kondisi simulasi sekarang'],m4:['Apa arti fâ€²(x) = 0?','Bagaimana integral tentu berhubungan dengan luas?','Jelaskan titik kursor sekarang']};
 function ctx(){const g=k=>$('#v-'+k).textContent;
- if(cur==='m1'){const q=pc();return `Gerak Parabola: sudut ${pv('p-a')}°, v0 ${pv('p-v')} m/s, tinggi awal ${pv('p-h')} m, g ${G.g} m/s². Waktu terbang ${f2(q.T)} s, tinggi maks ${f2(q.H)} m, jarak terjauh ${f2(q.R)} m.`}
+ if(cur==='m1'){const q=pc();return `Gerak Parabola: sudut ${pv('p-a')}Â°, v0 ${pv('p-v')} m/s, tinggi awal ${pv('p-h')} m, g ${G.g} m/sÂ². Waktu terbang ${f2(q.T)} s, tinggi maks ${f2(q.H)} m, jarak terjauh ${f2(q.R)} m.`}
  if(cur==='m2')return `Gelombang Berjalan: A ${pv('w-A')} m, f ${pv('w-f')} Hz, lambda ${pv('w-l')} m, omega ${g('wo')}, k ${g('wk')}, T ${g('wT')} s, v ${g('wv')} m/s.`;
- if(cur==='m3')return `Transformasi matriks: M=[[${M.to[0]}, ${M.to[1]}],[${M.to[2]}, ${M.to[3]}]], det ${g('md')}. Segitiga A(1,1) B(3,1) C(1,3) menjadi A′${g('pA')} B′${g('pB')} C′${g('pC')}.`;
- return `Kalkulus: f(x)=${$('#fx').value}, batas ${$('#ia').value} sampai ${$('#ib').value}. Kursor di x=${g('kx')}: f=${g('kf')}, f′=${g('kd')}. Integral tentu=${g('ki')}.`}
+ if(cur==='m3')return `Transformasi matriks: M=[[${M.to[0]}, ${M.to[1]}],[${M.to[2]}, ${M.to[3]}]], det ${g('md')}. Segitiga A(1,1) B(3,1) C(1,3) menjadi Aâ€²${g('pA')} Bâ€²${g('pB')} Câ€²${g('pC')}.`;
+ return `Kalkulus: f(x)=${$('#fx').value}, batas ${$('#ia').value} sampai ${$('#ib').value}. Kursor di x=${g('kx')}: f=${g('kf')}, fâ€²=${g('kd')}. Integral tentu=${g('ki')}.`}
 function chipsFor(id){$('#aichips').innerHTML='';chips[id].forEach(t=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=()=>ask(t);$('#aichips').append(b)})}
 function msg(k,t){const d=document.createElement('div');d.className='m '+k;d.textContent=t;$('#aimsg').append(d);$('#aimsg').scrollTop=1e9;return d}
-async function ask(q){q=q.trim();if(!q||AI.busy)return;AI.busy=true;const go=$('#aigo');go.disabled=true;$('#aiq').value='';msg('u',q);const b=msg('a','Menyusun jawaban…');
+async function ask(q){q=q.trim();if(!q||AI.busy)return;AI.busy=true;const go=$('#aigo');go.disabled=true;$('#aiq').value='';msg('u',q);const b=msg('a','Menyusun jawabanâ€¦');
  const msgs=[...AI.h.slice(-8),{role:'user',content:PROMPT+'\n[KONDISI SIMULASI] '+ctx()+'\n[PERTANYAAN] '+q}];
  try{await sampleReady;let out='';
   if(sampleFn){const r=await sampleFn(msgs,{cache:false,onText:({text})=>{out=text;b.textContent=text;$('#aimsg').scrollTop=1e9}});out=(r&&r.text)||out}
@@ -327,13 +395,155 @@ const FONTS=['Spline Sans Mono','IBM Plex Mono','Space Grotesk','Figtree'];
 function setNF(n){NF=n;document.documentElement.style.setProperty('--nf',"'"+n+"',ui-monospace,monospace");$$('#fonts .btn').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));try{localStorage.setItem('nf',n)}catch(e){}}
 FONTS.forEach(n=>{const b=document.createElement('button');b.className='btn';b.textContent=n;b.style.fontFamily="'"+n+"',sans-serif";b.onclick=()=>setNF(n);$('#fonts').append(b)});
 let savedNF=null;try{savedNF=localStorage.getItem('nf')}catch(e){}setNF(FONTS.includes(savedNF)?savedNF:FONTS[0]);
+const MOD_INFO={
+ m1:{i:1,name:'Gerak Parabola',desc:'Pengaruh sudut elevasi, kecepatan awal, tinggi awal, dan gravitasi terhadap lintasan proyektil.'},
+ m2:{i:2,name:'Gelombang Berjalan',desc:'Hubungan amplitudo, frekuensi, dan panjang gelombang pada gelombang sinusoidal.'},
+ m3:{i:3,name:'Matriks & Transformasi',desc:'Aksi matriks 2Ã—2 terhadap segitiga dan vektor basis.'},
+ m4:{i:4,name:'Kalkulus',desc:'Nilai fungsi, turunan sebagai kemiringan garis singgung, dan integral tentu sebagai luas.'}};
+const stamp=()=>new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wrapLines=(c,t,w)=>{const out=[];let l='';for(const p of String(t).split(/\s+/)){const q=l?l+' '+p:p;if(l&&c.measureText(q).width>w){out.push(l);l=p}else l=q}if(l)out.push(l);return out};
+const download=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+function logRows(w){const dl=$('#l'+MOD_INFO[w].i);return [...dl.querySelectorAll('.row')].map(r=>{const u=r.querySelector('dd i');return[r.querySelector('dt').textContent,r.querySelector('dd b').textContent+(u&&u.textContent?' '+u.textContent:'')]})}
+function infoRows(w){const a=[];
+ if(w==='m1')a.push(['Sudut',pv('p-a')+'Â°'],['vâ‚€',pv('p-v')+' m/s'],['hâ‚€',pv('p-h')+' m'],['g',G.g+' m/sÂ²']);
+ if(w==='m2')a.push(['A',pv('w-A')+' m'],['f',pv('w-f')+' Hz'],['Î»',pv('w-l')+' m']);
+ if(w==='m3'){const m=M.cur;a.push(['M','[['+f2(m[0])+', '+f2(m[1])+'], ['+f2(m[2])+', '+f2(m[3])+']]'])}
+ if(w==='m4')a.push(['f(x)',$('#fx').value],['Batas',$('#ia').value+' â†’ '+$('#ib').value]);
+ return a.concat(logRows(w))}
+function composePng(w){
+ const info=MOD_INFO[w],src=$('#c'+info.i),d=Math.max(2,Math.min(3,src.width/900||2));
+ const pad=36*d,titleH=46*d,descH=27*d,gap=16*d,sumH=27*d,footH=30*d,width=src.width+pad*2;
+ const out=document.createElement('canvas'),m=out.getContext('2d');
+ m.font=(15*d)+'px Figtree,sans-serif';
+ const desc=wrapLines(m,info.desc,width-pad*2);
+ m.font=(13*d)+'px "Spline Sans Mono",monospace';
+ const sum=wrapLines(m,infoRows(w).map(([k,v])=>k+': '+v).join('   Â·   '),width-pad*2);
+ const height=pad+titleH+desc.length*descH+gap+src.height+gap+sum.length*sumH+footH+pad;
+ out.width=width;out.height=height;
+ const x=out.getContext('2d');
+ x.fillStyle='#0a0a0c';x.fillRect(0,0,width,height);x.textBaseline='top';
+ x.fillStyle='#e5e5ea';x.font='700 '+(27*d)+'px Figtree,sans-serif';x.fillText('MathPhys Lab â€” '+info.name,pad,pad);
+ let y=pad+titleH;
+ x.fillStyle='#9a9aa6';x.font=(15*d)+'px Figtree,sans-serif';desc.forEach(l=>{x.fillText(l,pad,y);y+=descH});
+ y+=gap;x.drawImage(src,pad,y);y+=src.height+gap;
+ x.fillStyle='#c7c7d1';x.font=(13*d)+'px "Spline Sans Mono",monospace';sum.forEach(l=>{x.fillText(l,pad,y);y+=sumH});
+ x.fillStyle='#6b6b77';x.font=(12*d)+'px Figtree,sans-serif';x.fillText(stamp()+'  Â·  mathphysic-lab.vercel.app',pad,height-pad-14*d);
+ return out}
+function exportPng(w){try{composePng(w).toBlob(b=>{if(b)download(b,'mathphys-'+w+'-'+new Date().toISOString().slice(0,10)+'.png')},'image/png')}catch(e){alert('Ekspor PNG gagal: '+e.message)}}
+function exportLkpd(w){
+ const info=MOD_INFO[w],rows=infoRows(w),img=composePng(w).toDataURL('image/png');
+ const qs={
+  m1:['Bagaimana pengaruh sudut elevasi terhadap jarak terjauh dan tinggi maksimum?','Apa yang terjadi pada waktu terbang jika gravitasi diperbesar?','Tuliskan kesimpulan tentang gerak parabola.'],
+  m2:['Bagaimana pengaruh frekuensi terhadap periode dan cepat rambat?','Apa yang terjadi pada panjang gelombang jika frekuensi diperbesar?','Tuliskan kesimpulan tentang gelombang berjalan.'],
+  m3:['Apa arti determinan terhadap luas segitiga hasil transformasi?','Bagaimana pengaruh matriks terhadap vektor basis Ã® dan Äµ?','Tuliskan kesimpulan tentang transformasi matriks.'],
+  m4:['Apa hubungan turunan dengan garis singgung kurva?','Bagaimana integral tentu menggambarkan luas daerah?','Tuliskan kesimpulan tentang kalkulus.']}[w];
+ const html=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>LKPD â€” ${esc(info.name)}</title><style>
+ body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#111;background:#fff;max-width:900px;margin:0 auto;padding:32px;line-height:1.5}
+ h1{font-size:24px;margin:0 0 4px}h2{font-size:15px;margin:24px 0 8px;border-bottom:2px solid #111;padding-bottom:4px}
+ p{margin:6px 0}img{width:100%;border:1px solid #ccc;margin-top:10px}
+ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #bbb;padding:6px 8px;text-align:left}
+ th{background:#f2f2f2;width:45%}.line{border-bottom:1px solid #999;height:28px;margin:6px 0}
+ .meta{color:#666;font-size:12px}.btn{position:fixed;right:20px;bottom:20px;padding:10px 16px;background:#111;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:14px}
+ @media print{.btn{display:none}body{padding:0}@page{margin:18mm}}
+ </style></head><body>
+ <h1>LKPD â€” ${esc(info.name)}</h1>
+ <p class="meta">MathPhys Lab Â· ${esc(stamp())} Â· Nama: __________________ Â· Kelas: ________</p>
+ <p>${esc(info.desc)}</p>
+ <img src="${img}" alt="Tangkapan simulasi ${esc(info.name)}">
+ <h2>Data pengamatan</h2><table><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
+ <h2>Pertanyaan</h2><ol>${qs.map(q=>`<li>${esc(q)}<div class="line"></div></li>`).join('')}</ol>
+ <h2>Kesimpulan</h2><div class="line"></div><div class="line"></div><div class="line"></div>
+ <button class="btn" onclick="print()">Cetak / Simpan PDF</button>
+ </body></html>`;
+ const win=window.open('','_blank');
+ if(!win){alert('Popup diblokir. Izinkan popup untuk mengekspor LKPD.');return}
+ win.document.open();win.document.write(html);win.document.close();win.focus()}
+const choice=a=>a[Math.floor(Math.random()*a.length)];
+const mcq=(q,opts,ans,exp)=>{const o=opts.map((t,i)=>({t,a:i===ans}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{t:'mc',q,opts:o.map(x=>x.t),ans:o.findIndex(x=>x.a),exp}};
+const numQ=(q,ans,tol,exp,dec=2)=>({t:'num',q,ans,tol,exp,dec});
+const quizBank={
+ m1:()=>{const a=choice([30,40,45,60]),v=choice([20,30,40]),h=choice([0,10]),g=9.8,r=a*Math.PI/180,vx=v*Math.cos(r),vy=v*Math.sin(r),T=(vy+Math.sqrt(vy*vy+2*g*h))/g,H=h+vy*vy/(2*g);
+  return[ numQ(`Bola dilempar dari ketinggian ${h} m dengan vâ‚€ = ${v} m/s dan sudut ${a}Â°. Berapa tinggi maksimum H? (g = 9,8 m/sÂ²)`,H,0.5,'H = hâ‚€ + vâ‚€Â² sinÂ²Î¸ / (2g) = '+f2(H)+' m',1),
+   numQ('Dengan data yang sama, berapa waktu terbang T? (detik)',T,0.05,'T = (vâ‚€ sinÎ¸ + âˆš(vâ‚€Â² sinÂ²Î¸ + 2ghâ‚€)) / g = '+f2(T)+' s',2),
+   mcq('Pada gerak parabola tanpa hambatan udara, komponen kecepatan yang berubah terhadap waktu adalah ...',['vâ‚“','v_y','keduanya','tidak ada'],1,'Percepatan hanya arah vertikal, jadi v_y berubah sedangkan vâ‚“ tetap.'),
+   mcq('Untuk hâ‚€ = 0, sudut elevasi yang memberi jarak terjauh adalah ...',['30Â°','45Â°','60Â°','90Â°'],1,'Jarak mendatar maksimum saat sin 2Î¸ = 1, yaitu Î¸ = 45Â°.')]},
+ m2:()=>{const f=choice([0.5,1,2]),L=choice([2,4,6]),T=1/f,v=L*f;
+  return[ numQ('Gelombang memiliki frekuensi f = '+f+' Hz. Berapa periode T? (detik)',T,0.02,'T = 1/f = '+f2(T)+' s',2),
+   numQ('Gelombang dengan panjang gelombang Î» = '+L+' m dan frekuensi f = '+f+' Hz memiliki cepat rambat v = ... (m/s)',v,0.05,'v = Î»Â·f = '+f2(v)+' m/s',2),
+   mcq('Jika frekuensi gelombang diperbesar, periodenya ...',['membesar','mengecil','tetap','menjadi nol'],1,'T = 1/f, sehingga T berbanding terbalik dengan f.'),
+   mcq('Hubungan cepat rambat, panjang gelombang, dan frekuensi adalah ...',['v = Î»/f','v = Î»Â·f','v = f/Î»','v = 2Ï€Î»'],1,'Cepat rambat gelombang v = Î»Â·f.')]},
+ m3:()=>{let m;do{m=[choice([-2,-1,1,2]),choice([-2,-1,0,1,2]),choice([-2,-1,0,1,2]),choice([-2,-1,1,2])]}while(!(m[0]*m[3]-m[1]*m[2]));const d=m[0]*m[3]-m[1]*m[2],area=2*Math.abs(d),ms='M = [['+m[0]+', '+m[1]+'], ['+m[2]+', '+m[3]+']]';
+  return[ numQ('Diketahui '+ms+'. Berapa det(M)?',d,0.01,'det = ('+m[0]+')('+m[3]+') âˆ’ ('+m[1]+')('+m[2]+') = '+d,0),
+   numQ('Segitiga A(1,1), B(3,1), C(1,3) ditransformasi oleh '+ms+'. Berapa luas segitiga hasilnya?',area,0.01,'Luas hasil = |det(M)| Ã— luas awal = '+area+' satuanÂ²',2),
+   mcq('Kolom-kolom matriks transformasi adalah ...',['bayangan vektor basis Ã® dan Äµ','titik sudut segitiga','nilai eigen','determinan matriks'],0,'Kolom pertama adalah bayangan Ã®, kolom kedua bayangan Äµ.'),
+   mcq('Jika det(M) = 0, luas bangun hasil transformasi menjadi ...',['dua kali','nol','tak hingga','tetap'],1,'Det = 0 berarti transformasi memampatkan bidang sehingga luas menjadi nol.')]},
+ m4:()=>{const b=choice([1,2,3]),c=choice([0,1,2]),x0=choice([-2,-1,1,2]),fx=x0*x0+b*x0+c,dfx=2*x0+b,integ=8/3+2*b+2*c,fs='xÂ² + '+b+'x'+(c?' + '+c:'');
+  return[ numQ('Diketahui f(x) = '+fs+'. Berapa f('+x0+')?',fx,0.01,'Substitusi x = '+x0+' ke f(x).',2),
+   numQ('Masih dengan f(x) = '+fs+'. Berapa fâ€²('+x0+')?',dfx,0.01,'fâ€²(x) = 2x + '+b+', sehingga fâ€²('+x0+') = '+dfx+'.',2),
+   numQ('Hitung âˆ«â‚€Â² ('+fs+') dx.',integ,0.05,'âˆ«â‚€Â² f(x) dx = [xÂ³/3 + '+b+'xÂ²/2 + '+c+'x]â‚€Â² = '+f2(integ)+'.',2),
+   mcq('fâ€²(x) = 0 menandakan bahwa di titik tersebut ...',['fungsi mencapai nilai stasioner','fungsi selalu naik','fungsi tidak terdefinisi','integral bernilai nol'],0,'Turunan nol berarti garis singgung mendatar: titik stasioner (maksimum/minimum).')]}};
+const Q={which:'m1',list:[],idx:0,score:0,locked:false};
+function quizRender(){
+ const body=$('#qbody');body.innerHTML='';
+ if(Q.idx>=Q.list.length){quizResult();return}
+ const it=Q.list[Q.idx];
+ body.innerHTML='<div class="qprog">Soal '+(Q.idx+1)+' dari '+Q.list.length+' Â· Skor '+Q.score+'</div><div class="qprompt">'+esc(it.q)+'</div>';
+ if(it.t==='mc')it.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='btn qopt';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>quizAnswer(i);body.append(b)});
+ else{const row=document.createElement('div');row.className='qrow';row.innerHTML='<input class="num" id="qin" type="number" step="any" inputmode="decimal" aria-label="Jawaban" style="flex:1"><button class="btn p" id="qok">Periksa</button>';body.append(row);$('#qok').onclick=()=>quizAnswer($('#qin').value);$('#qin').onkeydown=e=>{if(e.key==='Enter')$('#qok').click()};$('#qin').focus()}}
+function quizAnswer(val){
+ if(Q.locked)return;Q.locked=true;
+ const it=Q.list[Q.idx];let ok=false;
+ if(it.t==='mc'){ok=+val===it.ans;$$('#qbody .qopt').forEach((b,i)=>{b.disabled=true;if(i===it.ans)b.classList.add('ok');if(i===+val&&!ok)b.classList.add('no')})}
+ else{const n=parseFloat(val);ok=Number.isFinite(n)&&Math.abs(n-it.ans)<=it.tol;const inp=$('#qin');if(inp)inp.disabled=true;const okb=$('#qok');if(okb)okb.disabled=true;const r0=$('#qbody .qrow');if(r0)r0.remove()}
+ if(ok)Q.score++;
+ const prog=$('#qbody .qprog');if(prog)prog.textContent='Soal '+(Q.idx+1)+' dari '+Q.list.length+' Â· Skor '+Q.score;
+ const d=document.createElement('div');d.className='qexp';
+ d.innerHTML='<b>'+(ok?'Benar!':'Belum tepat.')+'</b> '+esc(it.exp||'');
+ if(it.t==='num')d.innerHTML+=' Jawaban benar: <b>'+esc(f2(it.ans,it.dec))+'</b>';
+ $('#qbody').append(d);
+ const row=document.createElement('div');row.className='qrow';
+ const hint=document.createElement('button');hint.className='btn';hint.textContent='Tanya AI';hint.onclick=quizHint;
+ const next=document.createElement('button');next.className='btn p';next.id='qnext';next.textContent=Q.idx+1>=Q.list.length?'Lihat skor':'Soal berikutnya';next.onclick=()=>{Q.idx++;Q.locked=false;quizRender()};
+ row.append(hint,next);$('#qbody').append(row);next.focus()}
+function quizResult(){
+ const n=Q.list.length,pct=n?Math.round(Q.score/n*100):0,key='quizbest-'+Q.which;
+ let best=0;try{best=+localStorage.getItem(key)||0}catch(e){}
+ if(pct>best){best=pct;try{localStorage.setItem(key,String(pct))}catch(e){}}
+ const body=$('#qbody');
+ body.innerHTML='<div class="qres"><b>'+pct+'</b>Skor '+Q.score+' dari '+n+' Â· Terbaik '+best+'%</div>';
+ const p=document.createElement('p');p.style.cssText='color:var(--mu);font-size:13px;text-align:center';p.textContent=pct>=80?'Luar biasa! Pertahankan pemahamanmu.':pct>=50?'Bagus. Ulangi soal yang belum tepat, ya.':'Belum apa-apa. Pelajari ulang lalu coba lagi.';body.append(p);
+ const row=document.createElement('div');row.className='qrow';
+ const again=document.createElement('button');again.className='btn p';again.textContent='Ulangi';again.onclick=quizOpen;
+ const hint=document.createElement('button');hint.className='btn';hint.textContent='Tanya AI';hint.onclick=()=>{quizClose();aiOpen(true);ask('Saya baru menyelesaikan kuis '+MOD_INFO[Q.which].name+' dengan skor '+pct+'%. Jelaskan konsep yang sering salah dan beri tips belajar singkat.')};
+ const close=document.createElement('button');close.className='btn';close.textContent='Tutup';close.onclick=quizClose;
+ row.append(again,hint,close);body.append(row);again.focus()}
+function quizHint(){
+ const it=Q.list[Math.min(Q.idx,Q.list.length-1)];
+ quizClose();aiOpen(true);
+ ask('Kuis '+MOD_INFO[Q.which].name+': '+it.q+' Saya belum yakin. Beri petunjuk bertahap, jangan langsung jawaban akhir.')}
+function quizOpen(){
+ Q.which=cur;Q.list=quizBank[cur]();Q.idx=0;Q.score=0;Q.locked=false;
+ $('#qtitle').textContent='Kuis â€” '+MOD_INFO[cur].name;
+ $('#quiz').hidden=false;$('#quizbtn').setAttribute('aria-expanded','true');
+ quizRender();
+ setTimeout(()=>{const f=$('#qbody').querySelector('button,input');if(f)f.focus()},0)}
+function quizClose(){$('#quiz').hidden=true;$('#quizbtn').setAttribute('aria-expanded','false');if($('#quiz').contains(document.activeElement))$('#quizbtn').focus()}
+$('#quizbtn').onclick=quizOpen;$('#qx').onclick=quizClose;
+$('#quiz').addEventListener('click',e=>{if(e.target===$('#quiz'))quizClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#quiz').hidden)quizClose()});
+$$('.mod').forEach((s,i)=>{const w='m'+(i+1),side=s.querySelector('.side');if(!side)return;
+ const p=document.createElement('div');p.className='panel';
+ p.innerHTML='<h3>Ekspor</h3><div class="exrow"><button class="btn" data-exp="png">PNG</button><button class="btn" data-exp="lkpd">LKPD</button></div><p style="font-size:12px;color:var(--mu);margin:8px 0 0">Simpan gambar atau lembar kerja (cetak/PDF).</p>';
+ side.append(p);
+ p.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>b.dataset.exp==='png'?exportPng(w):exportLkpd(w))});
 /* ---------- Navigasi & loop ---------- */
 const mods={m1:frameP,m2:frameW,m3:frameM,m4:frameK};let cur='m1';
-function show(id){cur=id;$$('.mod').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>{b.dataset.m===id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});try{history.replaceState(null,'','#'+id)}catch(e){}chipsFor(id)}
+function show(id){cur=id;if(!$('#quiz').hidden)quizClose();$$('.mod').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>{b.dataset.m===id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});try{history.replaceState(null,'','#'+id)}catch(e){}chipsFor(id)}
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.m));
 document.addEventListener('input',e=>{const t=e.target;
- if(t.type==='range'){const n=$('#n-'+t.id);if(n)n.value=t.value;if(t.id[0]==='p')P.t=0}
- else if(t.id.startsWith('n-')){const r=$('#'+t.id.slice(2)),v=parseFloat(t.value);if(r&&Number.isFinite(v)){r.value=v;if(t.id[2]==='p')P.t=0}}});
+ if(t.type==='range'){const n=$('#n-'+t.id);if(n)n.value=t.value;if(t.id[0]==='p'){P.t=0;if(!RM){P.play=true;syncP()}}}
+ else if(t.id.startsWith('n-')){const r=$('#'+t.id.slice(2)),v=parseFloat(t.value);if(r&&Number.isFinite(v)){r.value=v;if(t.id[2]==='p'){P.t=0;if(!RM){P.play=true;syncP()}}if(t.id[2]==='w'&&!RM){W.play=true;syncW()}}}});
 show(mods[location.hash.slice(1)]?location.hash.slice(1):'m1');
 let last=performance.now();
 (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{mods[cur](dt)}catch(e){console.error(e)}requestAnimationFrame(loop)})(last);
