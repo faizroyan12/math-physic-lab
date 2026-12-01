@@ -25,9 +25,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--am);outline-off
 .app{display:grid;grid-template-columns:232px 1fr;height:100vh}
 nav{border-right:1px solid var(--ln);padding:0 0 20px;display:flex;flex-direction:column;overflow:auto}
 nav h2{font-size:12px;color:var(--mu);padding:18px 20px 6px}
-nav button{text-align:left;padding:9px 20px;border-left:2px solid transparent;color:var(--mu);font-size:14px;width:100%}
-nav button:hover{color:var(--tx)}
-nav button[aria-current=true]{border-color:var(--am);color:var(--am);background:#f59e0b0d}
+nav button[data-m]{text-align:left;padding:9px 20px;border-left:2px solid transparent;color:var(--mu);font-size:14px;width:100%}
+nav button[data-m]:hover{color:var(--tx)}
+nav button[data-m][aria-current=true]{border-color:var(--am);color:var(--am);background:#f59e0b0d}
 main{min-width:0;display:flex;flex-direction:column;height:100vh}
 .mod{display:none;flex:1;min-height:0;flex-direction:column}
 .mod.on{display:flex}
@@ -105,8 +105,8 @@ input.num{background:#0f0f13;border:1px solid var(--ln);color:var(--tx);padding:
 .app{grid-template-columns:1fr;height:auto}
 nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:0}
 nav h2,.brand{display:none}
-nav button{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;width:auto}
-nav button[aria-current=true]{border-bottom-color:var(--am)}
+nav button[data-m]{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;width:auto}
+nav button[data-m][aria-current=true]{border-bottom-color:var(--am)}
 main{height:auto}.lab{grid-template-columns:1fr}
 .cvw{height:58vh;border-right:0;border-bottom:1px solid var(--ln)}}
 </style>
@@ -539,8 +539,8 @@ $$('.mod').forEach((s,i)=>{const w='m'+(i+1),side=s.querySelector('.side');if(!s
  p.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>b.dataset.exp==='png'?exportPng(w):exportLkpd(w))});
 /* ---------- Navigasi & loop ---------- */
 const mods={m1:frameP,m2:frameW,m3:frameM,m4:frameK};let cur='m1';
-function show(id){cur=id;if(!$('#quiz').hidden)quizClose();$$('.mod').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>{b.dataset.m===id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});try{history.replaceState(null,'','#'+id)}catch(e){}chipsFor(id)}
-$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.m));
+function show(id){if(!mods[id])return;cur=id;if(!$('#quiz').hidden)quizClose();$$('.mod').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button[data-m]').forEach(b=>{b.dataset.m===id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});try{history.replaceState(null,'','#'+id)}catch(e){}chipsFor(id)}
+$$('nav button[data-m]').forEach(b=>b.onclick=()=>show(b.dataset.m));
 document.addEventListener('input',e=>{const t=e.target;
  if(t.type==='range'){const n=$('#n-'+t.id);if(n)n.value=t.value;if(t.id[0]==='p'){P.t=0;if(!RM){P.play=true;syncP()}}}
  else if(t.id.startsWith('n-')){const r=$('#'+t.id.slice(2)),v=parseFloat(t.value);if(r&&Number.isFinite(v)){r.value=v;if(t.id[2]==='p'){P.t=0;if(!RM){P.play=true;syncP()}}if(t.id[2]==='w'&&!RM){W.play=true;syncW()}}}});
